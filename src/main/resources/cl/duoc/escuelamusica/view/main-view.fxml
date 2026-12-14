@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.escuelamusica.controller.MainController"
+      spacing="12" prefWidth="1180" prefHeight="640" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Escuela de Música — Inscripción de Alumnos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="10" prefWidth="375" minWidth="375">
+            <Label text="Datos del alumno y curso" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo de curso" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="RUT Alumno" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="Ej: 12345678-9" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre Alumno" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreAlumno" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Profesor" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtProfesor" disable="true" promptText="Asignación automática"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Jornada" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbJornada" promptText="Seleccione horario" maxWidth="Infinity"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Nivel teoría" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbNivelTeoria" promptText="Seleccione nivel" maxWidth="Infinity"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <CheckBox fx:id="chkContratoAnual" text="Contrato anual (12 meses con 20% de descuento)"/>
+
+            <Separator/>
+            <VBox fx:id="panelGuitarra" spacing="6">
+                <Label text="Datos Curso Guitarra" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo guitarra" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipoGuitarra" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkGuitarraZurdo" text="Guitarra para zurdo"/>
+            </VBox>
+
+            <Separator/>
+            <VBox fx:id="panelPiano" spacing="6">
+                <Label text="Datos Curso Piano" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo piano" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipoPiano" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkModalidadCompartida" text="Acepta modalidad compartida (2 alumnos en sala)"/>
+            </VBox>
+
+            <Separator/>
+            <VBox fx:id="panelBateria" spacing="6">
+                <Label text="Datos Curso Batería" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo batería" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipoBateria" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkUsoBaquetasPropias" text="Uso de baquetas propias"/>
+            </VBox>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnGuardar" text="Registrar" defaultButton="true"
+                        prefWidth="140" onAction="#onGuardar"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="95"/>
+                    <TableColumn fx:id="colNombreAlumno" text="Alumno" prefWidth="130"/>
+                    <TableColumn fx:id="colTipo" text="Curso" prefWidth="105"/>
+                    <TableColumn fx:id="colProfesor" text="Profesor" prefWidth="115"/>
+                    <TableColumn fx:id="colJornada" text="Jornada" prefWidth="140"/>
+                    <TableColumn fx:id="colNivelTeoria" text="Teoría" prefWidth="85"/>
+                    <TableColumn fx:id="colContrato" text="Contrato" prefWidth="115"/>
+                    <TableColumn fx:id="colTotal" text="Total a Pagar" prefWidth="105"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="30" wrapText="true"/>
+</VBox>

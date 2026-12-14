@@ -16,13 +16,13 @@ public abstract class Curso implements Contratable {
     protected Curso() {
     }
 
-    public Curso(String rut, String nombreAlumno, String profesor, String jornada, String nivelTeoria, boolean contratoAnual) {
-        this.rut = rut;
-        this.nombreAlumno = nombreAlumno;
-        this.profesor = profesor;
-        this.jornada = jornada;
-        this.nivelTeoria = nivelTeoria;
-        this.contratoAnual = contratoAnual;
+    protected Curso(String rut, String nombreAlumno, String profesor, String jornada, String nivelTeoria, boolean contratoAnual) {
+        setRut(rut);
+        setNombreAlumno(nombreAlumno);
+        setProfesor(profesor);
+        setJornada(jornada);
+        setNivelTeoria(nivelTeoria);
+        setContratoAnual(contratoAnual);
     }
 
     public int getId() {
@@ -30,6 +30,9 @@ public abstract class Curso implements Contratable {
     }
 
     public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
+        }
         this.id = id;
     }
 
@@ -38,7 +41,10 @@ public abstract class Curso implements Contratable {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        if (rut == null || rut.isBlank()) {
+            throw new IllegalArgumentException("El RUT del alumno no puede estar vacío.");
+        }
+        this.rut = rut.trim();
     }
 
     public String getNombreAlumno() {
@@ -46,7 +52,10 @@ public abstract class Curso implements Contratable {
     }
 
     public void setNombreAlumno(String nombreAlumno) {
-        this.nombreAlumno = nombreAlumno;
+        if (nombreAlumno == null || nombreAlumno.isBlank()) {
+            throw new IllegalArgumentException("El nombre del alumno no puede estar vacío.");
+        }
+        this.nombreAlumno = nombreAlumno.trim();
     }
 
     public String getProfesor() {
@@ -54,7 +63,10 @@ public abstract class Curso implements Contratable {
     }
 
     public void setProfesor(String profesor) {
-        this.profesor = profesor;
+        if (profesor == null || profesor.isBlank()) {
+            throw new IllegalArgumentException("El profesor no puede estar vacío.");
+        }
+        this.profesor = profesor.trim();
     }
 
     public String getJornada() {
@@ -62,7 +74,10 @@ public abstract class Curso implements Contratable {
     }
 
     public void setJornada(String jornada) {
-        this.jornada = jornada;
+        if (jornada == null || jornada.isBlank()) {
+            throw new IllegalArgumentException("La jornada no puede estar vacía.");
+        }
+        this.jornada = jornada.trim();
     }
 
     public String getNivelTeoria() {
@@ -70,7 +85,10 @@ public abstract class Curso implements Contratable {
     }
 
     public void setNivelTeoria(String nivelTeoria) {
-        this.nivelTeoria = nivelTeoria;
+        if (nivelTeoria == null || nivelTeoria.isBlank()) {
+            throw new IllegalArgumentException("El nivel de teoría no puede estar vacío.");
+        }
+        this.nivelTeoria = nivelTeoria.trim();
     }
 
     @Override

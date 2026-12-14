@@ -6,11 +6,13 @@ import cl.duoc.escuelamusica.model.CursoBateria;
 import cl.duoc.escuelamusica.model.CursoGuitarra;
 import cl.duoc.escuelamusica.model.CursoPiano;
 import cl.duoc.escuelamusica.repository.CursoRepository;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -39,6 +41,7 @@ public class MainController {
     @FXML private CheckBox chkUsoBaquetasPropias;
 
     @FXML private Button btnGuardar;
+    @FXML private Button btnCancelar;
 
     @FXML private TableView<Curso> tabla;
     @FXML private TableColumn<Curso, Integer> colId;
@@ -53,13 +56,15 @@ public class MainController {
 
     @FXML private Label lblMensaje;
 
+    private Curso cursoEnEdicion = null;
+
     @FXML
     public void initialize() {
         cbTipo.getItems().addAll("Curso Guitarra", "Curso Piano", "Curso Batería");
         cbJornada.getItems().addAll(
-                  "AM (09:00 - 12:00)",
-                            "PM (15:00 - 18:00)",
-                            "PM Vespertino (19:00 - 21:00)"
+                "AM (09:00 - 12:00)",
+                "PM (15:00 - 18:00)",
+                "PM Vespertino (19:00 - 21:00)"
         );
         cbNivelTeoria.getItems().addAll("Básico", "Intermedio", "Avanzado");
 
@@ -135,11 +140,79 @@ public class MainController {
                 );
             }
 
-            repository.agregar(curso);
-            mostrarMensaje("Inscripción registrada correctamente.", false);
+            if (cursoEnEdicion == null) {
+                repository.agregar(curso);
+                mostrarMensaje("Inscripción registrada correctamente.", false);
+            } else {
+                curso.setId(cursoEnEdicion.getId());
+                repository.actualizar(curso);
+                mostrarMensaje("Inscripción actualizada correctamente.", false);
+            }
             limpiarFormulario();
 
         } catch (IllegalArgumentException | PersistenciaException e) {
+            mostrarMensaje(e.getMessage(), true);
+        }
+    }
+
+    @FXML
+    private void onEditar() {
+        Curso seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione una inscripción de la tabla para editar.", true);
+            return;
+        }
+
+        cursoEnEdicion = seleccionado;
+        btnGuardar.setText("Guardar cambios");
+        btnCancelar.setDisable(false);
+        cbTipo.setValue(seleccionado.getTipo());
+        cbTipo.setDisable(true);
+        txtRut.setText(seleccionado.getRut());
+        txtNombreAlumno.setText(seleccionado.getNombreAlumno());
+        txtProfesor.setText(seleccionado.getProfesor());
+        cbJornada.setValue(seleccionado.getJornada());
+        cbNivelTeoria.setValue(seleccionado.getNivelTeoria());
+        chkContratoAnual.setSelected(seleccionado.isContratoAnual());
+
+        if (seleccionado instanceof CursoGuitarra) {
+            CursoGuitarra g = (CursoGuitarra) seleccionado;
+            cbTipoGuitarra.setValue(g.getTipoGuitarra());
+            chkGuitarraZurdo.setSelected(g.isGuitarraZurdo());
+        } else if (seleccionado instanceof CursoPiano) {
+            CursoPiano p = (CursoPiano) seleccionado;
+            cbTipoPiano.setValue(p.getTipoPiano());
+            chkModalidadCompartida.setSelected(p.isModalidadCompartida());
+        } else if (seleccionado instanceof CursoBateria) {
+            CursoBateria b = (CursoBateria) seleccionado;
+            cbTipoBateria.setValue(b.getTipoBateria());
+            chkUsoBaquetasPropias.setSelected(b.isUsoBaquetasPropias());
+        }
+
+        mostrarMensaje("Editando inscripción ID " + seleccionado.getId(), false);
+    }
+
+    @FXML
+    private void onCancelar() {
+        limpiarFormulario();
+        mostrarMensaje("Edición cancelada.", false);
+    }
+
+    @FXML
+    private void onEliminar() {
+        Curso seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione una inscripción de la tabla para eliminar.", true);
+            return;
+        }
+
+        try {
+            repository.eliminar(seleccionado);
+            mostrarMensaje("Inscripción eliminada correctamente.", false);
+            if (cursoEnEdicion != null && cursoEnEdicion.getId() == seleccionado.getId()) {
+                limpiarFormulario();
+            }
+        } catch (PersistenciaException | IllegalArgumentException e) {
             mostrarMensaje(e.getMessage(), true);
         }
     }
@@ -177,6 +250,10 @@ public class MainController {
     }
 
     private void limpiarFormulario() {
+        cursoEnEdicion = null;
+        btnGuardar.setText("Registrar");
+        btnCancelar.setDisable(true);
+        cbTipo.setDisable(false);
         cbTipo.getSelectionModel().clearSelection();
         txtRut.clear();
         txtNombreAlumno.clear();
@@ -184,14 +261,18 @@ public class MainController {
         cbJornada.getSelectionModel().clearSelection();
         cbNivelTeoria.getSelectionModel().clearSelection();
         chkContratoAnual.setSelected(false);
+
         cbTipoGuitarra.getSelectionModel().clearSelection();
         chkGuitarraZurdo.setSelected(false);
+
         cbTipoPiano.getSelectionModel().clearSelection();
         chkModalidadCompartida.setSelected(false);
+
         cbTipoBateria.getSelectionModel().clearSelection();
         chkUsoBaquetasPropias.setSelected(false);
 
         actualizarFormulario();
+        tabla.getSelectionModel().clearSelection();
     }
 
     private void mostrarMensaje(String mensaje, boolean error) {

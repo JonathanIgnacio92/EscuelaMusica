@@ -7,14 +7,11 @@ public class CursoGuitarra extends Curso {
     private String tipoGuitarra;
     private boolean guitarraZurdo;
 
-    public CursoGuitarra() {
-    }
-
     public CursoGuitarra(String rut, String nombreAlumno, String profesor, String jornada, String nivelTeoria,
                          boolean contratoAnual, String tipoGuitarra, boolean guitarraZurdo) {
         super(rut, nombreAlumno, profesor, jornada, nivelTeoria, contratoAnual);
-        this.tipoGuitarra = tipoGuitarra;
-        this.guitarraZurdo = guitarraZurdo;
+        setTipoGuitarra(tipoGuitarra);
+        setGuitarraZurdo(guitarraZurdo);
     }
 
     public String getTipoGuitarra() {
@@ -22,7 +19,10 @@ public class CursoGuitarra extends Curso {
     }
 
     public void setTipoGuitarra(String tipoGuitarra) {
-        this.tipoGuitarra = tipoGuitarra;
+        if (tipoGuitarra == null || tipoGuitarra.isBlank()) {
+            throw new IllegalArgumentException("El tipo de guitarra no puede estar vacío.");
+        }
+        this.tipoGuitarra = tipoGuitarra.trim();
     }
 
     public boolean isGuitarraZurdo() {

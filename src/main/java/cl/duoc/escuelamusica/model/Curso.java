@@ -13,8 +13,6 @@ public abstract class Curso implements Contratable {
     private String nivelTeoria;
     private boolean contratoAnual;
 
-    protected Curso() {
-    }
 
     protected Curso(String rut, String nombreAlumno, String profesor, String jornada, String nivelTeoria, boolean contratoAnual) {
         setRut(rut);

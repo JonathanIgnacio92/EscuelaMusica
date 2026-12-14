@@ -7,14 +7,11 @@ public class CursoBateria extends Curso {
     private String tipoBateria;
     private boolean usoBaquetasPropias;
 
-    public CursoBateria() {
-    }
-
     public CursoBateria(String rut, String nombreAlumno, String profesor, String jornada, String nivelTeoria,
                         boolean contratoAnual, String tipoBateria, boolean usoBaquetasPropias) {
         super(rut, nombreAlumno, profesor, jornada, nivelTeoria, contratoAnual);
-        this.tipoBateria = tipoBateria;
-        this.usoBaquetasPropias = usoBaquetasPropias;
+        setTipoBateria(tipoBateria);
+        setUsoBaquetasPropias(usoBaquetasPropias);
     }
 
     public String getTipoBateria() {
@@ -22,7 +19,10 @@ public class CursoBateria extends Curso {
     }
 
     public void setTipoBateria(String tipoBateria) {
-        this.tipoBateria = tipoBateria;
+        if (tipoBateria == null || tipoBateria.isBlank()) {
+            throw new IllegalArgumentException("El tipo de batería no puede estar vacío.");
+        }
+        this.tipoBateria = tipoBateria.trim();
     }
 
     public boolean isUsoBaquetasPropias() {

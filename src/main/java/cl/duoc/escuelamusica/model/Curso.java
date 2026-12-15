@@ -125,6 +125,13 @@ public abstract class Curso implements Contratable {
         }
         return calcularCostoMensual();
     }
+    public double calcularCostoTotal(double porcentajeDescuentoExtra) {
+        if (porcentajeDescuentoExtra < 0 || porcentajeDescuentoExtra > 1) {
+            throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 1.");
+        }
+        double total = calcularCostoTotal();
+        return total - (total * porcentajeDescuentoExtra);
+    }
 
     @Override
     public String toString() {

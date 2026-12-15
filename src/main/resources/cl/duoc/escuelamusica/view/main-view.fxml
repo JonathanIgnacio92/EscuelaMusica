@@ -97,10 +97,17 @@
             <HBox spacing="8">
                 <Button fx:id="btnGuardar" text="Registrar" defaultButton="true"
                         prefWidth="140" onAction="#onGuardar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
             </HBox>
         </VBox>
 
         <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por RUT, alumno, profesor, curso o nivel..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
@@ -114,6 +121,11 @@
                     <TableColumn fx:id="colTotal" text="Total a Pagar" prefWidth="105"/>
                 </columns>
             </TableView>
+
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
         </VBox>
     </HBox>
 

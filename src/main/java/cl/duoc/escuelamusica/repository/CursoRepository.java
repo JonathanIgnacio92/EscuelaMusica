@@ -21,11 +21,13 @@ public class CursoRepository {
     }
 
     public void agregar(Curso curso) throws PersistenciaException {
+        validarRutUnico(curso.getRut(), -1);
         dao.insertar(curso);
         cursos.add(curso);
     }
 
     public void actualizar(Curso curso) throws PersistenciaException {
+        validarRutUnico(curso.getRut(), curso.getId());
         dao.actualizar(curso);
         int indice = -1;
         for (int i = 0; i < cursos.size(); i++) {
@@ -45,5 +47,13 @@ public class CursoRepository {
         }
         dao.eliminar(curso.getId());
         cursos.remove(curso);
+    }
+
+    private void validarRutUnico(String rut, int idIgnorar) {
+        for (Curso c : cursos) {
+            if (c.getId() != idIgnorar && c.getRut().equalsIgnoreCase(rut)) {
+                throw new IllegalArgumentException("El RUT " + rut + " ya se encuentra inscrito en un curso.");
+            }
+        }
     }
 }

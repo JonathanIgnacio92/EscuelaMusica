@@ -8,6 +8,8 @@ import cl.duoc.escuelamusica.model.CursoPiano;
 import cl.duoc.escuelamusica.repository.CursoRepository;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -42,6 +44,7 @@ public class MainController {
 
     @FXML private Button btnGuardar;
     @FXML private Button btnCancelar;
+    @FXML private TextField txtBuscar;
 
     @FXML private TableView<Curso> tabla;
     @FXML private TableColumn<Curso, Integer> colId;
@@ -56,6 +59,7 @@ public class MainController {
 
     @FXML private Label lblMensaje;
 
+    private final ObservableList<Curso> listaTabla = FXCollections.observableArrayList();
     private Curso cursoEnEdicion = null;
 
     @FXML
@@ -90,6 +94,9 @@ public class MainController {
         });
 
         tabla.setPlaceholder(new Label("No hay inscripciones para mostrar."));
+        tabla.setItems(listaTabla);
+
+        txtBuscar.textProperty().addListener((obs, ant, texto) -> filtrarTabla(texto));
 
         limpiarFormulario();
         cargarTabla();
@@ -148,6 +155,7 @@ public class MainController {
                 repository.actualizar(curso);
                 mostrarMensaje("Inscripción actualizada correctamente.", false);
             }
+            filtrarTabla(txtBuscar.getText());
             limpiarFormulario();
 
         } catch (IllegalArgumentException | PersistenciaException e) {
@@ -208,6 +216,7 @@ public class MainController {
 
         try {
             repository.eliminar(seleccionado);
+            filtrarTabla(txtBuscar.getText());
             mostrarMensaje("Inscripción eliminada correctamente.", false);
             if (cursoEnEdicion != null && cursoEnEdicion.getId() == seleccionado.getId()) {
                 limpiarFormulario();
@@ -220,11 +229,30 @@ public class MainController {
     private void cargarTabla() {
         try {
             repository.cargar();
-            tabla.setItems(repository.obtenerTodos());
+            filtrarTabla("");
             int cantidad = repository.obtenerTodos().size();
             mostrarMensaje("Se cargaron " + cantidad + " inscripciones registradas.", false);
         } catch (PersistenciaException e) {
             mostrarMensaje(e.getMessage(), true);
+        }
+    }
+
+    private void filtrarTabla(String texto) {
+        String filtro = "";
+        if (texto != null) {
+            filtro = texto.trim().toLowerCase();
+        }
+        listaTabla.clear();
+
+        for (Curso c : repository.obtenerTodos()) {
+            if (filtro.isEmpty()
+                    || c.getRut().toLowerCase().contains(filtro)
+                    || c.getNombreAlumno().toLowerCase().contains(filtro)
+                    || c.getProfesor().toLowerCase().contains(filtro)
+                    || c.getTipo().toLowerCase().contains(filtro)
+                    || c.getNivelTeoria().toLowerCase().contains(filtro)) {
+                listaTabla.add(c);
+            }
         }
     }
 

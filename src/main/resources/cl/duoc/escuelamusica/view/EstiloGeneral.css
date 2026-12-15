@@ -1,0 +1,86 @@
+/* Estilo general */
+.root {
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-font-size: 13px;
+    -fx-background-color: #ffffff;
+}
+
+/* Título principal */
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0369a1;
+}
+
+/* Panel del formulario */
+.panel-formulario {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #0369a1;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+/* Panel de la tabla */
+.panel-tabla {
+    -fx-background-color: #f0f9ff;
+    -fx-background-radius: 10;
+    -fx-border-color: #3a94df;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+
+/* Encabezados */
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0369a1;
+}
+
+/* Campos de entrada */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Campos seleccionados */
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #0369a1;
+}
+
+/* Botones */
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 7 13;
+}
+
+.boton-primario {
+    -fx-background-color: #0369a1;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #075985;
+}
+
+.boton-eliminar {
+    -fx-background-color: #b93d46;
+    -fx-text-fill: white;
+}
+
+/* Tabla */
+.table-view {
+    -fx-border-color: #2f678d;
+    -fx-background-color: white;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e0f2fe;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
